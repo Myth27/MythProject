@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>像素风机甲对战</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-overlay">
+            <div id="health-bars">
+                <div class="health-section player1">
+                    <div class="player-name">烈焰</div>
+                    <div class="health-bar-container">
+                        <div id="p1-health" class="health-bar"></div>
+                    </div>
+                    <div id="p1-health-text">100</div>
+                </div>
+                <div class="vs-section">VS</div>
+                <div class="health-section player2">
+                    <div class="player-name">寒霜</div>
+                    <div class="health-bar-container">
+                        <div id="p2-health" class="health-bar"></div>
+                    </div>
+                    <div id="p2-health-text">100</div>
+                </div>
+            </div>
+            <div id="controls-hint">
+                <div class="control-group p1">
+                    <span>P1:</span>
+                    <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动
+                    <kbd>J</kbd> 攻击
+                    <kbd>K</kbd> 防御
+                </div>
+                <div class="control-group p2">
+                    <span>P2:</span>
+                    <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> 移动
+                    <kbd>1</kbd> 攻击
+                    <kbd>2</kbd> 防御
+                </div>
+            </div>
+        </div>
+        <div id="menu-screen" class="screen">
+            <h1>像素风机甲对战</h1>
+            <div class="subtitle">MECHA BATTLE</div>
+            <button id="start-btn" class="pixel-btn">开始游戏</button>
+            <div class="menu-controls">
+                <div class="controls-info">
+                    <h3>玩家1 - 烈焰</h3>
+                    <p><kbd>A</kbd><kbd>D</kbd> 移动 | <kbd>J</kbd> 攻击 | <kbd>K</kbd> 防御</p>
+                </div>
+                <div class="controls-info">
+                    <h3>玩家2 - 寒霜</h3>
+                    <p><kbd>←</kbd><kbd>→</kbd> 移动 | <kbd>1</kbd> 攻击 | <kbd>2</kbd> 防御</p>
+                </div>
+            </div>
+        </div>
+        <div id="countdown-screen" class="screen hidden">
+            <div id="countdown-number">3</div>
+        </div>
+        <div id="end-screen" class="screen hidden">
+            <h1 id="winner-text">胜利者</h1>
+            <div id="winner-name"></div>
+            <button id="restart-btn" class="pixel-btn">再来一局</button>
+        </div>
+    </div>
+    <script src="js/mecha.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
